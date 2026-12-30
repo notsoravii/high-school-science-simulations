@@ -1,9 +1,17 @@
 // Performs every experiment without a browser. `node check.mjs` checks all, `node check.mjs p11a c10` only those files.
 // It fails when a lab is missing, a drawing breaks, or perfect readings don't lead to the right result.
+import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { catalog } from './src/catalog.js';
 import { kit, W, H } from './src/kit.js';
-import { start, setControl, blocked, agrees, makeRow, repeats, lineOf, rng } from './src/engine.js';
+import { start, setControl, blocked, agrees, makeRow, repeats, lineOf, rng, number } from './src/engine.js';
+
+// Test the same numeric input parser used for table readings and answers.
+for (const [text, expected] of [
+  ['1,000', 1000], ['1,275', 1275], ['1,275.5', 1275.5], ['+1,234,567', 1234567],
+  ['2,5', 2.5], ['0,125', 0.125], ['−3.4', -3.4], [' −1,275 ', -1275], ['−1e−2', -0.01],
+  [' ', NaN], ['1,23,456', NaN]
+]) assert.equal(number(text), expected, text);
 
 // A pretend canvas that refuses bad numbers and remembers where text was written.
 function sheet() {

@@ -1,6 +1,6 @@
 import { catalog } from './catalog.js';
 import { kit, W, H, C } from './kit.js';
-import { start, setControl, blocked, agrees, makeRow, repeats, lineOf, rng } from './engine.js';
+import { start, setControl, blocked, agrees, makeRow, repeats, lineOf, rng, number } from './engine.js';
 
 const page = document.getElementById('page'), levels = ['9', '10', '11', '12', 'JEE', 'Olympiad'], subjects = ['Physics', 'Chemistry', 'Mathematics'];
 const levelName = x => (/^\d/.test(x) ? `Class ${x}` : x);
@@ -12,7 +12,6 @@ const el = (tag, props, ...kids) => {
   n.append(...kids.flat(2).filter(x => x != null && x !== false)); return n;
 };
 const show = (v, dp) => (typeof v === 'number' ? (dp === undefined ? String(+v.toPrecision(6)) : v.toFixed(dp)) : String(v));
-const number = text => (text.trim() ? Number(text.trim().replace(',', '.').replace('−', '-')) : NaN);
 const newSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
 // Work is kept in this browser only. Without storage the site still works, it just forgets.
