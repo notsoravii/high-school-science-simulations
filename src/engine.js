@@ -16,6 +16,14 @@ export function rng(seed) {
   };
 }
 
+// Prefer thousands groups for 1,275 but keep a decimal comma for 2,5 and 0,125.
+export function number(text) {
+  const value = text.trim().replaceAll('−', '-');
+  if (!value) return NaN;
+  if (/^[+-]?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(value)) return Number(value.replaceAll(',', ''));
+  return Number(value.replace(',', '.'));
+}
+
 export const round = (v, dp = 2) => +v.toFixed(dp);
 
 // Best straight line y = mx + c through [x, y] points; 'origin' forces c = 0.
