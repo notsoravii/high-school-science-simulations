@@ -109,7 +109,7 @@ function lab(item, def) {
   const said = el('p', { class: 'said', role: 'status' }), body = el('tbody'), plotBox = el('div', { class: 'plot' }), count = el('p', { class: 'small' }), misses = {};
   const inputs = Object.fromEntries(def.columns.filter(c => c.read).map(c => [c.key, c.pick
     ? el('select', { 'aria-label': unit(c) }, el('option', { value: '' }, 'Choose'), c.pick.map(o => el('option', { value: o }, o)))
-    : el('input', { inputmode: 'decimal', autocomplete: 'off', size: 7, 'aria-label': unit(c) })]));
+    : el('input', { inputmode: 'text', autocomplete: 'off', size: 7, 'aria-label': unit(c) })]));
   const live = def.columns.filter(c => c.from).map(c => [c, el('td')]);
   sync.push(() => live.forEach(([c, td]) => { const t = show(c.from(s)); if (td.textContent !== t) td.textContent = t; }));
   const write = e => {
@@ -165,7 +165,7 @@ function lab(item, def) {
     const finish = i => { solved.add(i); if (solved.size === def.results.length) { why.hidden = false; done ??= new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }); } keep(); };
     resultBox.replaceChildren(...def.results.map((q, i) => {
       const id = `r${i}`, note = el('p', { class: 'said', role: 'status' }, solved.has(i) ? 'You have answered this one.' : ''); let tries = 0;
-      const box = q.pick ? el('select', { id }, el('option', { value: '' }, 'Choose'), q.pick.map(o => el('option', { value: o }, o))) : el('input', { id, inputmode: 'decimal', autocomplete: 'off', size: 9 });
+      const box = q.pick ? el('select', { id }, el('option', { value: '' }, 'Choose'), q.pick.map(o => el('option', { value: o }, o))) : el('input', { id, inputmode: 'text', autocomplete: 'off', size: 9 });
       return el('form', { class: 'question', onsubmit: e => {
         e.preventDefault(); tries++;
         if (q.pick) {
